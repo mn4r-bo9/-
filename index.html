@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ec">
+  <meta name="description" content="رفيق المذاكرة — مؤقّت بسيط وإحصاءات وخطط دراسية تحفظ بياناتك على جهازك.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'">
+  <title>رفيق المذاكرة</title>
+  <style>
+:root{color-scheme:light;--paper:#f6f4ec;--surface:#fffefa;--surface-soft:#f0eee5;--ink:#26352b;--ink-soft:#748075;--line:#e5e5d9;--accent:#6b705c;--accent-ink:#fff;--accent-soft:rgba(107,112,92,.13);--accent-strong:#4c5743;--warm:#e4b965;--danger:#a74e45;--shadow:0 18px 45px rgba(47,57,44,.08);--radius:24px;--radius-sm:16px;--transition:180ms ease}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}body{margin:0;background:radial-gradient(ellipse at 88% 0%,rgba(231,219,183,.22),transparent 35%),var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.55;min-height:100vh}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:repeating-linear-gradient(0deg,transparent 0,transparent 31px,rgba(117,128,107,.045) 32px);z-index:-1}button,input,select{font:inherit}button,a,select,input{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 48%,white);outline-offset:3px}[hidden]{display:none!important}
+body[data-theme="dark"]{color-scheme:dark;--paper:#18231e;--surface:#202d26;--surface-soft:#29372f;--ink:#edf1e8;--ink-soft:#a8b4a8;--line:#3a493d;--accent-ink:#fff;--accent-strong:#a6b596;--shadow:0 18px 45px rgba(0,0,0,.2);background:radial-gradient(ellipse at 88% 0%,rgba(137,155,119,.11),transparent 35%),var(--paper)}body[data-theme="dark"]:before{opacity:.12}
+.topbar{height:80px;padding:0 clamp(18px,5vw,72px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:11px;min-width:205px}.brand-mark{width:40px;height:40px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}.brand-mark svg{width:27px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}.brand-copy{display:flex;flex-direction:column;line-height:1.2}.brand-copy strong{font-size:18px;letter-spacing:-.4px}.brand-copy small{font-size:10px;color:var(--ink-soft);margin-top:3px}.top-nav{display:flex;align-items:center;gap:30px;color:var(--ink-soft);font-size:13px}.top-nav a{transition:color var(--transition)}.top-nav a:hover{color:var(--accent)}.top-actions{display:flex;align-items:center;gap:9px}.streak-pill{display:flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:11px;color:var(--ink-soft);white-space:nowrap}.streak-pill>span:first-child{color:#bc8d3c}.streak-pill strong{color:var(--ink);font-size:13px}.icon-button{border:1px solid var(--line);background:var(--surface);color:var(--ink);width:38px;height:38px;border-radius:13px;display:inline-grid;place-items:center;transition:transform var(--transition),background var(--transition);font-size:15px}.icon-button:hover{transform:translateY(-1px);background:var(--surface-soft)}.lang-button{font-size:11px;font-weight:750;letter-spacing:.3px}
+.page-shell{width:min(1160px,calc(100% - 40px));margin:0 auto;padding:35px 0 30px}.welcome-row{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px;gap:18px}.eyebrow{text-transform:none;color:var(--accent);font-size:11px;font-weight:750;letter-spacing:.25px;margin:0 0 5px}.welcome-row h1,.section-heading h2{font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.9px;margin:0;font-weight:750}.welcome-copy{color:var(--ink-soft);font-size:13px;margin:7px 0 0}.today-date{color:var(--ink-soft);font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:8px;padding:9px 0}.date-dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,.75fr);gap:17px}.timer-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:25px 28px 27px;box-shadow:var(--shadow);position:relative;overflow:hidden}.timer-card:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;border:1px solid var(--accent-soft);top:-170px;inset-inline-end:-90px;pointer-events:none}.timer-card-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between}.timer-card h2{font-size:20px;line-height:1.2;letter-spacing:-.6px;margin:0}.status-chip{font-size:10px;color:var(--accent);background:var(--accent-soft);padding:6px 10px;border-radius:99px;white-space:nowrap}.timer-main{display:grid;grid-template-columns:minmax(235px,.92fr) minmax(250px,1fr);align-items:center;gap:25px;padding:17px 5px 0}.timer-ring{width:min(250px,100%);aspect-ratio:1;justify-self:center;position:relative;display:grid;place-items:center}.timer-ring svg{width:100%;height:100%;overflow:visible;transform:rotate(-90deg)}.ring-track,.ring-progress{fill:none;stroke-width:7}.ring-track{stroke:var(--surface-soft)}.ring-progress{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:666.02;stroke-dashoffset:0;transition:stroke-dashoffset .5s linear,stroke .2s ease}.timer-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.timer-caption{font-size:10px;color:var(--ink-soft)}.timer-center strong{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(36px,5vw,50px);font-weight:550;letter-spacing:-2px;line-height:1.25;font-variant-numeric:tabular-nums;direction:ltr}.timer-subject{font-size:11px;color:var(--accent);margin-top:3px}.timer-controls{max-width:340px;width:100%;justify-self:center}.field-label{font-size:11px;color:var(--ink-soft);display:block;margin-bottom:6px}.select-control,.select-small,.setting-line select,.form-grid select,.form-grid input,.subject-form input{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px;width:100%;min-height:42px;font-size:12px}.select-control{margin-bottom:14px}.duration-heading{display:flex;justify-content:space-between;align-items:center}.unit-label{font-size:10px;color:var(--ink-soft)}.duration-options{display:flex;gap:7px;margin:1px 0 15px}.duration-chip{height:35px;min-width:45px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink-soft);font-size:11px;transition:all var(--transition)}.duration-chip:hover,.duration-chip.active{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 28%,var(--line))}.custom-duration{height:35px;min-width:53px;border:1px solid var(--line);border-radius:11px;display:flex;overflow:hidden}.custom-duration input{width:100%;min-width:45px;border:0;outline:0;background:transparent;text-align:center;color:var(--ink);font-size:11px}.primary-actions{display:flex;gap:8px}.button{border:0;border-radius:12px;min-height:42px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:700;transition:transform var(--transition),filter var(--transition),background var(--transition);white-space:nowrap}.button:hover{transform:translateY(-1px);filter:brightness(1.035)}.button-primary{background:var(--accent);color:var(--accent-ink);flex:1}.button-secondary{background:var(--accent-soft);color:var(--accent)}.button-quiet{background:transparent;color:var(--ink-soft);border:1px solid var(--line)}.secondary-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;min-height:20px}.text-button,.link-button,.footer-link{background:none;border:0;color:var(--accent);padding:0;font-size:11px;font-weight:700}.text-button:hover,.link-button:hover,.footer-link:hover{text-decoration:underline}.timer-hint{font-size:10px;color:var(--ink-soft)}
+.focus-aside{display:flex;flex-direction:column;gap:17px}.goal-card,.streak-card{border-radius:var(--radius);padding:20px 22px;background:var(--surface);border:1px solid var(--line)}.goal-card{flex:1}.card-heading{display:flex;justify-content:space-between;align-items:start}.card-heading h3{font-size:21px;margin:1px 0 0;letter-spacing:-.7px}.goal-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--accent-soft);color:var(--accent)}.goal-track{height:7px;border-radius:10px;background:var(--surface-soft);overflow:hidden;margin:20px 0 9px}.goal-track>span{display:block;height:100%;width:0;background:var(--accent);border-radius:inherit;transition:width .45s ease}.goal-foot{display:flex;justify-content:space-between;font-size:10px;color:var(--ink-soft)}.streak-card{position:relative;overflow:hidden;min-height:134px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 9%,var(--surface)),var(--surface))}.streak-ornament{position:absolute;inset-inline-end:20px;top:12px;color:#bd9550;font-size:23px;opacity:.75}.streak-card .eyebrow{color:var(--ink-soft)}.streak-number{display:flex;align-items:baseline;gap:9px}.streak-number strong{font-size:41px;line-height:1;font-weight:650;letter-spacing:-1.5px}.streak-number span{font-size:12px;color:var(--ink-soft)}.streak-note{font-size:10px;color:var(--ink-soft);margin:9px 0 0}.streak-note strong{color:var(--ink)}
+.stats-section,.plans-section{padding-top:46px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:18px}.section-heading h2{font-size:23px}.filter-wrap{display:flex;align-items:center;gap:8px;color:var(--ink-soft);font-size:11px}.select-small{padding:7px 10px;min-height:35px;width:auto;max-width:165px}.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric-card{border-radius:18px;border:1px solid var(--line);background:var(--surface);padding:17px 20px;position:relative;overflow:hidden}.metric-card:after{content:"";width:48px;height:48px;border-radius:50%;background:var(--accent-soft);position:absolute;inset-inline-end:-21px;top:-22px}.metric-label{display:block;color:var(--ink-soft);font-size:11px}.metric-card strong{display:block;font-size:25px;letter-spacing:-.7px;margin-top:5px;font-weight:700}.metric-note{font-size:10px;color:var(--ink-soft)}.analytics-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px}.panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-sm);padding:19px 20px}.panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.panel-heading h3{font-size:14px;margin:0;font-weight:750}.panel-heading p{font-size:10px;color:var(--ink-soft);margin:3px 0 0}.panel-mark{color:var(--accent);font-size:19px}.weekly-chart{height:150px;display:flex;align-items:stretch;justify-content:space-around;gap:10px;padding:13px 3px 0}.chart-column{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px}.chart-bar-wrap{height:102px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line)}.chart-bar{width:min(25px,75%);min-height:3px;background:color-mix(in srgb,var(--accent) 36%,var(--surface-soft));border-radius:8px 8px 3px 3px;transition:height .3s ease}.chart-bar.today{background:var(--accent)}.chart-day{color:var(--ink-soft);font-size:9px}.chart-value{color:var(--ink-soft);font-size:8px;white-space:nowrap}.subject-stats{display:flex;flex-direction:column;gap:12px;margin-top:14px}.subject-stat-row{display:grid;grid-template-columns:minmax(75px,auto) 1fr 42px;align-items:center;gap:9px;font-size:10px}.subject-stat-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.subject-stat-track{height:5px;background:var(--surface-soft);border-radius:8px;overflow:hidden}.subject-stat-track span{height:100%;display:block;border-radius:inherit;background:var(--subject-color,var(--accent))}.subject-stat-time{text-align:end;color:var(--ink-soft);font-variant-numeric:tabular-nums}.empty-inline{font-size:11px;color:var(--ink-soft);padding:10px 0}
+.plans-section .section-heading{margin-bottom:15px}.button-outline{background:transparent;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line))}.plan-form{margin-bottom:13px}.form-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr .75fr;gap:11px}.form-grid label,.subject-form label{display:flex;flex-direction:column;gap:6px;font-size:10px;color:var(--ink-soft)}.form-grid input,.form-grid select{font-size:11px;min-height:39px}.form-actions{display:flex;align-items:center;gap:12px;margin-top:13px}.form-actions .button{min-height:37px}.plans-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.plan-card{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px 15px;display:flex;align-items:center;gap:12px;min-width:0}.plan-date-block{width:45px;height:49px;flex:none;background:var(--accent-soft);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--accent);line-height:1.1}.plan-date-block strong{font-size:15px}.plan-date-block span{font-size:8px;margin-top:3px}.plan-copy{min-width:0;flex:1}.plan-copy strong{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plan-copy small{display:block;color:var(--ink-soft);font-size:9px;margin-top:4px}.plan-actions{display:flex;gap:4px;align-items:center}.tiny-action{border:0;background:transparent;color:var(--ink-soft);border-radius:8px;width:29px;height:29px;display:grid;place-items:center;font-size:14px}.tiny-action:hover{background:var(--accent-soft);color:var(--accent)}.plans-empty{grid-column:1/-1;text-align:center;border:1px dashed var(--line);border-radius:16px;padding:22px;color:var(--ink-soft);font-size:11px}.plan-overdue .plan-date-block{background:rgba(196,115,83,.14);color:#bc7155}
+.bottom-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;padding-top:38px}.history-panel,.subjects-panel{min-height:190px}.session-list{margin-top:10px}.session-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.session-row:last-child{border-bottom:0}.session-color{width:8px;height:8px;border-radius:50%;flex:none;background:var(--accent)}.session-info{flex:1;min-width:0}.session-info strong{display:block;font-size:11px}.session-info small{display:block;font-size:9px;color:var(--ink-soft);margin-top:2px}.session-time{font-size:10px;color:var(--accent);font-weight:700;white-space:nowrap}.subject-list{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.subject-tag{border-radius:99px;padding:6px 10px;background:var(--accent-soft);font-size:10px;color:var(--accent);display:flex;align-items:center;gap:6px}.subject-tag i{width:6px;height:6px;border-radius:50%;background:var(--subject-color,var(--accent))}.small-add{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:10px;width:30px;height:30px;font-size:18px;display:grid;place-items:center}.privacy-note{display:flex;align-items:center;gap:6px;color:var(--ink-soft);font-size:9px;border-top:1px solid var(--line);padding-top:11px;margin:9px 0 0}.privacy-note span:first-child{color:var(--accent)}.page-footer{padding:23px 1px 4px;display:flex;justify-content:space-between;gap:12px;color:var(--ink-soft);font-size:9px}
+.modal-dialog{width:min(470px,calc(100% - 28px));max-height:min(84vh,720px);border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);padding:0;box-shadow:0 28px 90px rgba(15,26,19,.25)}.modal-dialog::backdrop{background:rgba(17,27,21,.44);backdrop-filter:blur(3px)}.modal-close-row{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 13px;border-bottom:1px solid var(--line)}.modal-close-row .icon-button{font-size:20px;line-height:1}.settings-content{padding:4px 20px 18px;max-height:calc(84vh - 55px);overflow:auto}.setting-block{padding:14px 0;border-bottom:1px solid var(--line)}.setting-block:last-child{border-bottom:0}.setting-block h3{font-size:12px;margin:0 0 8px}.setting-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;color:var(--ink-soft);font-size:11px}.setting-line select{width:auto;min-width:150px;padding:7px 10px;min-height:35px;font-size:10px}.setting-line input[type=color]{width:48px;height:34px;border:1px solid var(--line);padding:3px;border-radius:9px;background:var(--surface)}.setting-line input[type=number]{width:90px;min-height:34px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);padding:5px 9px}.switch-input{accent-color:var(--accent);width:17px;height:17px}.setting-help{color:var(--ink-soft);font-size:10px;margin:0 0 9px}.button-small{min-height:34px;padding:0 12px;font-size:10px}.setting-actions{display:flex;flex-wrap:wrap;gap:8px}.button-danger{background:rgba(167,78,69,.1);color:var(--danger)}.compact-dialog{width:min(390px,calc(100% - 28px))}.subject-form{padding:16px 20px 12px}.subject-form input{margin-top:7px}.subject-manager{display:flex;flex-wrap:wrap;gap:7px;padding:2px 20px 18px}.managed-subject{display:flex;align-items:center;gap:5px;border-radius:99px;background:var(--surface-soft);padding:5px 7px 5px 10px;font-size:10px}.managed-subject button{border:0;background:transparent;color:var(--danger);font-size:14px;border-radius:50%;width:20px;height:20px}.toast{position:fixed;z-index:30;bottom:20px;inset-inline-start:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:13px;padding:11px 16px;font-size:11px;box-shadow:var(--shadow);transition:all .25s ease;max-width:calc(100% - 28px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html[dir="ltr"] body{text-align:left}html[dir="ltr"] .timer-card:after{right:-90px;left:auto}html[dir="ltr"] .streak-ornament{right:20px;left:auto}html[dir="ltr"] .chart-value{text-align:center}html[dir="ltr"] .plan-overdue .plan-date-block{color:#bc7155}
+@media(max-width:900px){.topbar{padding-inline:24px}.page-shell{width:min(100% - 34px,760px)}.top-nav{gap:17px}.brand{min-width:0}.brand-copy small{display:none}.timer-card{padding:23px}.timer-main{grid-template-columns:.9fr 1.1fr;gap:16px}.timer-ring{width:min(220px,100%)}.focus-aside{gap:12px}.goal-card,.streak-card{padding:18px}.form-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.topbar{height:66px;padding-inline:16px;gap:10px}.brand-mark{width:36px;height:36px}.brand-copy strong{font-size:16px}.top-nav{display:none}.top-actions{gap:6px}.streak-pill{padding:6px 8px;font-size:9px}.streak-pill>span:last-child{display:none}.icon-button{width:35px;height:35px}.page-shell{width:calc(100% - 28px);padding-top:25px}.welcome-row{align-items:start;flex-direction:column;gap:9px;margin-bottom:17px}.welcome-row h1{font-size:26px}.welcome-copy{font-size:12px}.today-date{padding:0}.hero-grid{grid-template-columns:1fr}.timer-card{padding:20px 17px}.timer-card h2{font-size:18px}.timer-main{grid-template-columns:1fr;gap:6px;padding-top:9px}.timer-ring{width:min(225px,76vw)}.timer-controls{max-width:none}.duration-options{justify-content:flex-start}.focus-aside{display:grid;grid-template-columns:1fr 1fr}.goal-card,.streak-card{min-height:136px;padding:16px}.card-heading h3{font-size:18px}.streak-number strong{font-size:34px}.section-heading{align-items:start}.section-heading h2{font-size:21px}.stats-section,.plans-section{padding-top:36px}.metric-row{gap:7px}.metric-card{padding:13px 11px;border-radius:15px}.metric-card strong{font-size:20px}.metric-label,.metric-note{font-size:9px}.analytics-grid{grid-template-columns:1fr;gap:10px}.panel{padding:16px}.weekly-chart{height:140px}.plans-list{grid-template-columns:1fr}.plan-form{padding:16px}.form-grid{grid-template-columns:1fr 1fr}.bottom-grid{grid-template-columns:1fr;padding-top:30px}.filter-wrap{font-size:9px}.select-small{max-width:125px;font-size:10px}.page-footer{font-size:8px}}
+@media(max-width:380px){.lang-button{width:33px}.top-actions{gap:4px}.focus-aside{grid-template-columns:1fr}.goal-card,.streak-card{min-height:unset}.form-grid{grid-template-columns:1fr}.section-heading{flex-direction:column;align-items:start}.filter-wrap{align-self:flex-end}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* Refined study-plan agenda */
+.plans-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.plan-form{padding:21px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 5%,var(--surface)),var(--surface) 58%);box-shadow:var(--shadow)}
+.plan-card{--subject-color:var(--accent);position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:13px;min-width:0;min-height:112px;padding:15px;border:1px solid color-mix(in srgb,var(--subject-color) 18%,var(--line));border-radius:20px;background:linear-gradient(118deg,color-mix(in srgb,var(--subject-color) 4%,var(--surface)),var(--surface) 57%);transition:transform var(--transition),border-color var(--transition),box-shadow var(--transition)}
+.plan-card:before{content:"";position:absolute;z-index:-1;inset-block:15px;inset-inline-start:0;width:3px;border-radius:0 5px 5px 0;background:var(--subject-color);opacity:.8}
+.plan-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--subject-color) 38%,var(--line));box-shadow:0 12px 28px color-mix(in srgb,var(--subject-color) 10%,transparent)}
+.plan-date-block{width:58px;height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid color-mix(in srgb,var(--subject-color) 15%,var(--line));border-radius:15px;background:color-mix(in srgb,var(--subject-color) 10%,var(--surface));color:var(--subject-color);line-height:1.1;font-variant-numeric:tabular-nums;text-align:center}
+.plan-date-block span:first-child{font-size:9px;font-weight:700;opacity:.82}
+.plan-date-block strong{font-size:23px;line-height:1.05;font-weight:750;letter-spacing:-.8px}
+.plan-date-block span:last-child{font-size:9px;margin-top:2px}
+.plan-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.plan-subject{display:flex;align-items:center;gap:6px;color:var(--subject-color);font-size:9px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plan-subject i{width:7px;height:7px;flex:none;border-radius:50%;background:var(--subject-color);box-shadow:0 0 0 3px color-mix(in srgb,var(--subject-color) 12%,transparent)}
+.plan-copy>strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:1.4;letter-spacing:-.15px}
+.plan-copy>small{display:flex;align-items:center;flex-wrap:wrap;gap:5px;color:var(--ink-soft);font-size:9px;margin-top:1px}
+.plan-duration{white-space:nowrap}
+.plan-relative{display:inline-flex;align-items:center;border-radius:99px;padding:2px 8px;background:var(--accent-soft);color:var(--accent);font-size:8px;font-weight:700;white-space:nowrap}
+.plan-actions{display:flex;align-items:center;gap:4px}
+.plan-actions .tiny-action{width:32px;height:32px;border:1px solid transparent;font-size:12px}
+.plan-actions button[data-plan-start]{background:var(--accent);color:var(--accent-ink);box-shadow:0 4px 10px color-mix(in srgb,var(--accent) 20%,transparent)}
+.plan-actions button[data-plan-start]:hover{filter:brightness(1.08);color:var(--accent-ink)}
+.plan-actions button[data-plan-done]:hover{background:var(--accent-soft);color:var(--accent)}
+.plan-actions button[data-plan-delete]:hover{background:rgba(167,78,69,.1);color:var(--danger)}
+.plan-overdue{border-color:color-mix(in srgb,#bc7155 28%,var(--line))}
+.plan-overdue .plan-date-block{background:color-mix(in srgb,#bc7155 11%,var(--surface));color:#bc7155}
+.plan-overdue .plan-relative{background:rgba(196,115,83,.13);color:#bc7155}
+.plans-empty{display:flex;align-items:center;justify-content:center;gap:12px;min-height:94px;padding:20px;border:1px dashed color-mix(in srgb,var(--accent) 28%,var(--line));border-radius:19px;background:color-mix(in srgb,var(--accent) 3%,var(--surface));text-align:start}
+.plans-empty p{max-width:420px;margin:0;font-size:11px;line-height:1.8}
+.plans-empty-icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-size:21px}
+@media(max-width:900px){.plans-list{grid-template-columns:1fr}}
+@media(max-width:650px){.plans-list{grid-template-columns:1fr}.plan-form{padding:16px}.plan-card{grid-template-columns:54px minmax(0,1fr);gap:11px;min-height:105px;padding:12px}.plan-date-block{grid-column:1;grid-row:1/span 2;width:54px;height:68px}.plan-copy{grid-column:2;grid-row:1}.plan-actions{grid-column:2;grid-row:2;justify-self:end}.plan-copy>strong{font-size:12px}.plans-empty{justify-content:flex-start;padding:16px}}
+@media(max-width:380px){.plan-card{gap:8px;padding:10px}.plan-actions .tiny-action{width:30px;height:30px}.plan-copy>small{gap:4px}}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="رفيق المذاكرة">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M18 10.2C14.5 7.9 9.3 8.1 5.5 9.6v17c4-1.5 9.1-1.7 12.5.7V10.2Zm0 0c3.5-2.3 8.7-2.1 12.5-.6v17c-4-1.5-9.1-1.7-12.5.7V10.2Z"/><path d="M18 11v16"/></svg></span>
+      <span class="brand-copy"><strong data-i18n="brand">رفيق</strong><small data-i18n="brandTag">وقتٌ أهدأ، إنجازٌ أكبر</small></span>
+    </a>
+    <nav class="top-nav" aria-label="التنقل">
+      <a href="#timer-section" data-i18n="navFocus">المذاكرة</a>
+      <a href="#stats-section" data-i18n="navStats">الإحصاءات</a>
+      <a href="#plans-section" data-i18n="navPlans">الخطط</a>
+    </nav>
+    <div class="top-actions">
+      <div class="streak-pill" title="سلسلة المذاكرة"><span aria-hidden="true">✦</span><strong id="headerStreak">0</strong><span data-i18n="dayStreak">يوم متتابع</span></div>
+      <button class="icon-button lang-button" id="languageButton" type="button" aria-label="English">EN</button>
+      <button class="icon-button" id="themeButton" type="button" aria-label="تغيير المظهر" title="تغيير المظهر"><span aria-hidden="true" id="themeIcon">◐</span></button>
+      <button class="icon-button" id="settingsButton" type="button" aria-label="الإعدادات" title="الإعدادات"><span aria-hidden="true">☷</span></button>
+    </div>
+  </header>
+
+  <main id="home" class="page-shell">
+    <section class="welcome-row" aria-labelledby="welcomeTitle">
+      <div>
+        <p class="eyebrow" data-i18n="todayEyebrow">مساحتك الهادئة للتركيز</p>
+        <h1 id="welcomeTitle" data-i18n="welcomeTitle">كل دقيقة تقرّبك من هدفك.</h1>
+        <p class="welcome-copy" data-i18n="welcomeCopy">اختر مادة، اضبط وقتك، وابدأ بخطوة صغيرة.</p>
+      </div>
+      <div class="today-date"><span class="date-dot"></span><span id="todayDate"></span></div>
+    </section>
+
+    <section class="hero-grid" id="timer-section" aria-label="المؤقت">
+      <article class="timer-card">
+        <div class="timer-card-top">
+          <div><p class="eyebrow" data-i18n="focusSession">جلسة تركيز</p><h2 data-i18n="makeTime">وقتك لك.</h2></div>
+          <span class="status-chip" id="timerStatus">جاهز للبدء</span>
+        </div>
+        <div class="timer-main">
+          <div class="timer-ring" aria-hidden="true">
+            <svg viewBox="0 0 240 240"><circle class="ring-track" cx="120" cy="120" r="106"></circle><circle class="ring-progress" id="progressCircle" cx="120" cy="120" r="106"></circle></svg>
+            <div class="timer-center"><span class="timer-caption" data-i18n="timeRemaining">الوقت المتبقي</span><strong id="timerDisplay" aria-live="off">25:00</strong><span id="timerSubjectLabel" class="timer-subject">الفيزياء</span></div>
+          </div>
+          <div class="timer-controls">
+            <label class="field-label" for="subjectSelect" data-i18n="studySubject">مادة المذاكرة</label>
+            <select id="subjectSelect" class="select-control"></select>
+            <div class="duration-heading"><label class="field-label" for="durationInput" data-i18n="sessionLength">مدة الجلسة</label><span class="unit-label" data-i18n="minutes">دقيقة</span></div>
+            <div class="duration-options" role="group" aria-label="المدة المقترحة">
+              <button type="button" class="duration-chip" data-minutes="25">25</button>
+              <button type="button" class="duration-chip" data-minutes="45">45</button>
+              <button type="button" class="duration-chip" data-minutes="60">60</button>
+              <div class="custom-duration"><input id="durationInput" type="number" min="1" max="300" step="1" value="25" inputmode="numeric" aria-label="مدة مخصصة بالدقائق"></div>
+            </div>
+            <div class="primary-actions">
+              <button class="button button-primary" id="startButton" type="button"><span aria-hidden="true">▶</span><span data-i18n="startSession">ابدأ المذاكرة</span></button>
+              <button class="button button-secondary" id="pauseButton" type="button" hidden><span aria-hidden="true">Ⅱ</span><span data-i18n="pause">إيقاف مؤقت</span></button>
+              <button class="button button-secondary" id="resumeButton" type="button" hidden><span aria-hidden="true">▶</span><span data-i18n="resume">استئناف</span></button>
+              <button class="button button-quiet" id="stopButton" type="button" hidden data-i18n="finishNow">إنهاء الجلسة</button>
+            </div>
+            <div class="secondary-actions"><button class="text-button" id="addTimeButton" type="button" hidden>＋ <span data-i18n="addFive">أضف 5 دقائق</span></button><span class="timer-hint" data-i18n="timerHint">يمكنك الإيقاف أو تمديد الوقت متى شئت.</span></div>
+          </div>
+        </div>
+      </article>
+      <aside class="focus-aside">
+        <article class="goal-card">
+          <div class="card-heading"><div><p class="eyebrow" data-i18n="dailyGoal">هدف اليوم</p><h3 id="goalHeadline">0 / 2 س</h3></div><span class="goal-icon" aria-hidden="true">↗</span></div>
+          <div class="goal-track"><span id="goalBar"></span></div>
+          <div class="goal-foot"><span id="goalProgressText">0%</span><button class="link-button" id="editGoalButton" type="button" data-i18n="editGoal">تعديل الهدف</button></div>
+        </article>
+        <article class="streak-card">
+          <div class="streak-ornament" aria-hidden="true">✦</div>
+          <p class="eyebrow" data-i18n="yourRhythm">إيقاعك</p>
+          <div class="streak-number"><strong id="currentStreak">0</strong><span data-i18n="daysInRow">أيام متتابعة</span></div>
+          <p class="streak-note"><span data-i18n="bestStreak">أفضل سلسلة:</span> <strong id="bestStreak">0</strong> <span data-i18n="daysShort">يوم</span></p>
+        </article>
+      </aside>
+    </section>
+
+    <section class="stats-section" id="stats-section" aria-labelledby="statsTitle">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="yourProgress">تقدمك</p><h2 id="statsTitle" data-i18n="statsTitle">الأرقام تحكي قصتك.</h2></div><label class="filter-wrap"><span data-i18n="filterBy">عرض:</span><select id="statsSubjectFilter" class="select-small"></select></label></div>
+      <div class="metric-row">
+        <article class="metric-card"><span class="metric-label" data-i18n="todayStudied">ذاكرت اليوم</span><strong id="todayMetric">0 د</strong><span class="metric-note" id="todaySessionNote">0 جلسات</span></article>
+        <article class="metric-card"><span class="metric-label" data-i18n="thisWeek">هذا الأسبوع</span><strong id="weekMetric">0 س</strong><span class="metric-note" data-i18n="lastSevenDays">آخر 7 أيام</span></article>
+        <article class="metric-card"><span class="metric-label" data-i18n="allTime">إجمالي مذاكرتك</span><strong id="totalMetric">0 س</strong><span class="metric-note" id="totalSessionNote">0 جلسات محفوظة</span></article>
+      </div>
+      <div class="analytics-grid">
+        <article class="panel chart-panel"><div class="panel-heading"><div><h3 data-i18n="weeklyActivity">نشاطك خلال الأسبوع</h3><p data-i18n="minutesPerDay">دقائق المذاكرة كل يوم</p></div><span class="panel-mark" aria-hidden="true">▥</span></div><div id="weeklyChart" class="weekly-chart" role="img" aria-label="مخطط دقائق المذاكرة خلال الأسبوع"></div></article>
+        <article class="panel subject-stat-panel"><div class="panel-heading"><div><h3 data-i18n="bySubject">حسب المادة</h3><p data-i18n="subjectBreakdownHint">أين تذهب ساعات تركيزك</p></div><span class="panel-mark" aria-hidden="true">◌</span></div><div id="subjectStats" class="subject-stats"></div></article>
+      </div>
+    </section>
+
+    <section class="plans-section" id="plans-section" aria-labelledby="plansTitle">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="lookAhead">خطوتك القادمة</p><h2 id="plansTitle" data-i18n="plansTitle">خطط على راحتك.</h2></div><button class="button button-outline" id="togglePlanForm" type="button" aria-expanded="false"><span aria-hidden="true">＋</span><span data-i18n="addPlan">أضف خطة</span></button></div>
+      <form id="planForm" class="plan-form panel" hidden>
+        <div class="form-grid">
+          <label><span data-i18n="planName">عنوان الخطة</span><input id="planTitleInput" type="text" maxlength="60" placeholder="مثال: مراجعة قوانين الحركة" data-i18n-placeholder="planPlaceholder" required></label>
+          <label><span data-i18n="studySubject">المادة</span><select id="planSubjectSelect" required></select></label>
+          <label><span data-i18n="planDate">الموعد</span><input id="planDateInput" type="date" required></label>
+          <label><span data-i18n="sessionLength">المدة</span><select id="planDurationInput"><option value="25">25</option><option value="45">45</option><option value="60">60</option><option value="90">90</option><option value="120">120</option></select></label>
+        </div>
+        <div class="form-actions"><button class="button button-primary" type="submit" data-i18n="savePlan">احفظ الخطة</button><button class="text-button" id="cancelPlanButton" type="button" data-i18n="cancel">إلغاء</button></div>
+      </form>
+      <div id="plansList" class="plans-list"></div>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="panel history-panel" aria-labelledby="historyTitle"><div class="panel-heading"><div><p class="eyebrow" data-i18n="yourJourney">رحلتك</p><h3 id="historyTitle" data-i18n="recentSessions">جلساتك الأخيرة</h3></div><button class="link-button" id="exportCsvButton" type="button" data-i18n="exportCsv">تصدير CSV</button></div><div id="sessionList" class="session-list"></div></article>
+      <article class="panel subjects-panel" aria-labelledby="subjectsTitle"><div class="panel-heading"><div><p class="eyebrow" data-i18n="yourSubjects">موادك</p><h3 id="subjectsTitle" data-i18n="subjectListTitle">قائمة المواد</h3></div><button class="small-add" id="openSubjectDialog" type="button" aria-label="إضافة مادة">＋</button></div><div id="subjectList" class="subject-list"></div><p class="privacy-note"><span aria-hidden="true">▣</span><span data-i18n="localNote">بياناتك محفوظة على هذا الجهاز فقط.</span></p></article>
+    </section>
+    <footer class="page-footer"><span data-i18n="footerLine">رفيق — وقتك وتركيزك، لك وحدك.</span><button id="exportJsonButton" class="footer-link" type="button" data-i18n="backupData">نسخة احتياطية</button></footer>
+  </main>
+
+  <dialog id="settingsDialog" class="modal-dialog">
+    <form method="dialog" class="modal-close-row"><span class="eyebrow" data-i18n="settingsTitle">تخصيص تجربتك</span><button class="icon-button" aria-label="إغلاق" data-i18n-aria="close" value="close">×</button></form>
+    <div class="settings-content">
+      <div class="setting-block"><h3 data-i18n="appearance">المظهر</h3><label class="setting-line"><span data-i18n="colorTheme">نسق الألوان</span><select id="paletteSelect"><option value="sage" data-i18n="sageTheme">مريمي هادئ</option><option value="ocean" data-i18n="oceanTheme">أزرق صافي</option><option value="lavender" data-i18n="lavenderTheme">لافندر</option><option value="sunset" data-i18n="sunsetTheme">خوخي دافئ</option><option value="custom" data-i18n="customTheme">لون مخصص</option></select></label><label class="setting-line"><span data-i18n="accentColor">لون التمييز</span><input id="accentColorInput" type="color" value="#6b705c"></label><label class="setting-line"><span data-i18n="darkMode">الوضع الداكن</span><input id="darkModeInput" type="checkbox" class="switch-input"></label></div>
+      <div class="setting-block"><h3 data-i18n="yourGoal">هدفك اليومي</h3><label class="setting-line"><span data-i18n="goalHours">ساعات يوميًا</span><input id="goalHoursInput" type="number" min="0.5" max="16" step="0.5" value="2"></label></div>
+      <div class="setting-block"><h3 data-i18n="gentleReminder">التنبيهات</h3><p class="setting-help" data-i18n="notificationHelp">الصوت والتنبيه داخل الصفحة يعملان دون صلاحيات. إشعار النظام اختياري.</p><button id="notificationButton" class="button button-outline button-small" type="button" data-i18n="enableNotification">تفعيل إشعارات النظام</button></div>
+      <div class="setting-block"><h3 data-i18n="yourData">بياناتك</h3><p class="setting-help" data-i18n="dataHelp">لا حساب ولا مزامنة؛ بياناتك محفوظة محليًا ويمكنك تنزيل نسخة منها.</p><div class="setting-actions"><button id="settingsExportButton" class="button button-outline button-small" type="button" data-i18n="downloadBackup">تنزيل نسخة JSON</button><button id="resetDataButton" class="button button-danger button-small" type="button" data-i18n="clearData">مسح البيانات</button></div></div>
+    </div>
+  </dialog>
+
+  <dialog id="subjectDialog" class="modal-dialog compact-dialog">
+    <form method="dialog" class="modal-close-row"><span class="eyebrow" data-i18n="addSubject">إضافة مادة جديدة</span><button class="icon-button" aria-label="إغلاق" data-i18n-aria="close" value="close">×</button></form>
+    <form id="subjectForm" class="subject-form"><label for="subjectNameInput" data-i18n="subjectName">اسم المادة</label><input id="subjectNameInput" type="text" maxlength="32" placeholder="مثال: البرمجة" data-i18n-placeholder="subjectNamePlaceholder" required><div class="form-actions"><button class="button button-primary" type="submit" data-i18n="addSubjectAction">إضافة المادة</button><button class="text-button" id="cancelSubjectButton" type="button" data-i18n="cancel">إلغاء</button></div></form>
+    <div id="subjectManager" class="subject-manager"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="screenReaderAnnouncement" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+<script>
+(() => {
+  "use strict";
+
+  const STORAGE_KEY = "rafiq-study:v1";
+  const CIRCUMFERENCE = 666.02;
+  const MAX_TIMER_SEC = 86400;
+  const SUBJECTS = [
+    { id: "physics", ar: "الفيزياء", en: "Physics", color: "#5e8e9b" },
+    { id: "chemistry", ar: "الكيمياء", en: "Chemistry", color: "#a57c5c" },
+    { id: "biology", ar: "الأحياء", en: "Biology", color: "#71916b" },
+    { id: "science", ar: "العلوم", en: "Science", color: "#8b78a7" },
+    { id: "math", ar: "الرياضيات", en: "Mathematics", color: "#c1834c" },
+    { id: "islamic", ar: "التربية الإسلامية", en: "Islamic Studies", color: "#6b8d72" },
+    { id: "arabic", ar: "اللغة العربية", en: "Arabic", color: "#b56f67" },
+    { id: "english", ar: "اللغة الإنجليزية", en: "English", color: "#6f7da7" },
+    { id: "studies", ar: "الدراسات", en: "Social Studies", color: "#b49453" }
+  ];
+  const PALETTES = { sage: "#6b705c", ocean: "#367c82", lavender: "#80689b", sunset: "#b86f4d" };
+  const I18N = {
+    ar: {
+      brand: "رفيق", brandTag: "وقتٌ أهدأ، إنجازٌ أكبر", navFocus: "المذاكرة", navStats: "الإحصاءات", navPlans: "الخطط",
+      dayStreak: "يوم متتابع", todayEyebrow: "مساحتك الهادئة للتركيز", welcomeTitle: "كل دقيقة تقرّبك من هدفك.", welcomeCopy: "اختر مادة، اضبط وقتك، وابدأ بخطوة صغيرة.",
+      focusSession: "جلسة تركيز", makeTime: "وقتك لك.", ready: "جاهز للبدء", running: "جلسة جارية", paused: "متوقف مؤقتًا", timeRemaining: "الوقت المتبقي", studySubject: "مادة المذاكرة", sessionLength: "مدة الجلسة", minutes: "دقيقة", startSession: "ابدأ المذاكرة", pause: "إيقاف مؤقت", resume: "استئناف", finishNow: "إنهاء الجلسة", addFive: "أضف 5 دقائق", timerHint: "يمكنك الإيقاف أو تمديد الوقت متى شئت.",
+      dailyGoal: "هدف اليوم", editGoal: "تعديل الهدف", yourRhythm: "إيقاعك", daysInRow: "أيام متتابعة", bestStreak: "أفضل سلسلة:", daysShort: "يوم", yourProgress: "تقدمك", statsTitle: "الأرقام تحكي قصتك.", filterBy: "عرض:", allSubjects: "كل المواد", todayStudied: "ذاكرت اليوم", thisWeek: "هذا الأسبوع", allTime: "إجمالي مذاكرتك", lastSevenDays: "آخر 7 أيام", savedSessions: "جلسات محفوظة", weeklyActivity: "نشاطك خلال الأسبوع", minutesPerDay: "دقائق المذاكرة كل يوم", bySubject: "حسب المادة", subjectBreakdownHint: "أين تذهب ساعات تركيزك", noStats: "ابدأ جلسة لتظهر إحصاءاتك هنا.",
+      lookAhead: "خطوتك القادمة", plansTitle: "خطط على راحتك.", addPlan: "أضف خطة", planName: "عنوان الخطة", planPlaceholder: "مثال: مراجعة قوانين الحركة", planDate: "الموعد", savePlan: "احفظ الخطة", cancel: "إلغاء", noPlans: "لا توجد خطط قادمة. أضف موعد مذاكرتك القادم.", today: "اليوم", tomorrow: "غدًا", inDays: "بعد {n} أيام", overdue: "متأخرة", plannedDuration: "{n} دقيقة", startPlan: "ابدأ الخطة", markDone: "تمت", deletePlan: "حذف الخطة", planStarted: "بدأت جلسة خطتك.", planSaved: "حُفظت خطتك.", planDeleted: "حُذفت الخطة.", planDone: "أحسنت! سُجّلت الخطة كمكتملة.", invalidPlanDate: "اختر موعدًا صحيحًا.",
+      yourJourney: "رحلتك", recentSessions: "جلساتك الأخيرة", exportCsv: "تصدير CSV", noSessions: "لا توجد جلسات بعد. أول جلسة هي بداية قصتك.", partial: "جلسة جزئية", completed: "جلسة مكتملة", yourSubjects: "موادك", subjectListTitle: "قائمة المواد", addSubject: "إضافة مادة جديدة", subjectName: "اسم المادة", subjectNamePlaceholder: "مثال: البرمجة", addSubjectAction: "إضافة المادة", localNote: "بياناتك محفوظة على هذا الجهاز فقط.", footerLine: "رفيق — وقتك وتركيزك، لك وحدك.", backupData: "نسخة احتياطية", settingsTitle: "تخصيص تجربتك", close: "إغلاق", appearance: "المظهر", colorTheme: "نسق الألوان", sageTheme: "مريمي هادئ", oceanTheme: "أزرق صافي", lavenderTheme: "لافندر", sunsetTheme: "خوخي دافئ", customTheme: "لون مخصص", accentColor: "لون التمييز", darkMode: "الوضع الداكن", yourGoal: "هدفك اليومي", goalHours: "ساعات يوميًا", gentleReminder: "التنبيهات", notificationHelp: "الصوت والتنبيه داخل الصفحة يعملان دون صلاحيات. إشعار النظام اختياري.", enableNotification: "تفعيل إشعارات النظام", notificationGranted: "إشعارات النظام مفعّلة", notificationDenied: "لم يسمح المتصفح بالإشعارات.", notificationUnsupported: "الإشعارات غير متاحة في هذا المتصفح.", yourData: "بياناتك", dataHelp: "لا حساب ولا مزامنة؛ بياناتك محفوظة محليًا ويمكنك تنزيل نسخة منها.", downloadBackup: "تنزيل نسخة JSON", clearData: "مسح البيانات", removeSubject: "إخفاء / حذف", restoreSubject: "إعادة إلى القائمة", subjectAdded: "أُضيفت المادة.", subjectRemoved: "أُزيلت المادة من قائمتك.", lastSubject: "يجب أن تبقى مادة واحدة على الأقل.", removeActiveSubject: "أنه الجلسة أولًا قبل إزالة مادتها.",
+      sessionComplete: "انتهى وقت المذاكرة! أحسنت.", sessionSaved: "سُجّلت جلستك.", sessionStopped: "انتهت الجلسة وحُفظ وقت مذاكرتك.", noTimeSaved: "انتهت الجلسة دون وقت كافٍ لحفظ سجل.", timerAdded: "أُضيفت 5 دقائق.", timerAddedPartial: "أُضيف الوقت المتاح حتى الحد الأعلى.", timerMax: "بلغت الجلسة الحد الأعلى للمدة.", storageError: "تعذر حفظ البيانات في هذا المتصفح.", exportDone: "تم تنزيل النسخة الاحتياطية.", csvDone: "تم تنزيل سجل الجلسات.", noExportData: "لا توجد جلسات لتصديرها.", resetConfirm: "هل تريد مسح المواد والخطط والسجل والإعدادات المحفوظة على هذا الجهاز؟ لا يمكن التراجع عن ذلك.", resetDone: "مُسحت البيانات وأُعيد التطبيق إلى حالته الأولى.", colorSaved: "تم تحديث اللون.", goalSaved: "تم تحديث هدفك اليومي.", enterSubject: "اكتب اسم المادة.", minutesShort: "د", hourShort: "س", sessionCount: "جلسة", sessionCountPlural: "جلسات", dateToday: "اليوم", dateYesterday: "أمس", chartMinutes: "دقيقة", startedAt: "انتهت",
+      subjectPhysics: "الفيزياء", subjectChemistry: "الكيمياء", subjectBiology: "الأحياء", subjectScience: "العلوم", subjectMath: "الرياضيات", subjectIslamic: "التربية الإسلامية", subjectArabic: "اللغة العربية", subjectEnglish: "اللغة الإنجليزية", subjectStudies: "الدراسات"
+    },
+    en: {
+      brand: "Rafiq", brandTag: "A calmer rhythm, real progress", navFocus: "Focus", navStats: "Insights", navPlans: "Plans",
+      dayStreak: "day streak", todayEyebrow: "Your quiet space to focus", welcomeTitle: "Every minute moves you forward.", welcomeCopy: "Pick a subject, set your time, and begin with one small step.",
+      focusSession: "FOCUS SESSION", makeTime: "This time is yours.", ready: "Ready when you are", running: "Session in progress", paused: "Paused", timeRemaining: "TIME LEFT", studySubject: "Study subject", sessionLength: "Session length", minutes: "minutes", startSession: "Start studying", pause: "Pause", resume: "Resume", finishNow: "End session", addFive: "Add 5 min", timerHint: "Pause or add time whenever you need.",
+      dailyGoal: "TODAY'S GOAL", editGoal: "Edit goal", yourRhythm: "YOUR RHYTHM", daysInRow: "days in a row", bestStreak: "Best streak:", daysShort: "days", yourProgress: "YOUR PROGRESS", statsTitle: "Your effort, in focus.", filterBy: "Show:", allSubjects: "All subjects", todayStudied: "Studied today", thisWeek: "This week", allTime: "All-time study", lastSevenDays: "Last 7 days", savedSessions: "saved sessions", weeklyActivity: "Your week at a glance", minutesPerDay: "Study minutes each day", bySubject: "By subject", subjectBreakdownHint: "Where your focus goes", noStats: "Start a session to see your insights here.",
+      lookAhead: "UP NEXT", plansTitle: "Make room for what matters.", addPlan: "Add a plan", planName: "Plan title", planPlaceholder: "e.g. Review motion equations", planDate: "Date", savePlan: "Save plan", cancel: "Cancel", noPlans: "No upcoming plans. Add your next study session.", today: "Today", tomorrow: "Tomorrow", inDays: "In {n} days", overdue: "Overdue", plannedDuration: "{n} min", startPlan: "Start plan", markDone: "Done", deletePlan: "Delete plan", planStarted: "Your planned session has started.", planSaved: "Plan saved.", planDeleted: "Plan deleted.", planDone: "Well done! Plan marked complete.", invalidPlanDate: "Choose a valid date.",
+      yourJourney: "YOUR JOURNEY", recentSessions: "Recent sessions", exportCsv: "Export CSV", noSessions: "No sessions yet. Your first one starts the story.", partial: "Partial session", completed: "Completed session", yourSubjects: "YOUR SUBJECTS", subjectListTitle: "Subject list", addSubject: "Add a subject", subjectName: "Subject name", subjectNamePlaceholder: "e.g. Programming", addSubjectAction: "Add subject", localNote: "Your data stays on this device.", footerLine: "Rafiq — your time and focus, yours alone.", backupData: "Backup", settingsTitle: "Make it yours", close: "Close", appearance: "Appearance", colorTheme: "Color theme", sageTheme: "Quiet sage", oceanTheme: "Clear blue", lavenderTheme: "Lavender", sunsetTheme: "Warm peach", customTheme: "Custom color", accentColor: "Accent color", darkMode: "Dark mode", yourGoal: "Daily goal", goalHours: "Hours per day", gentleReminder: "Notifications", notificationHelp: "In-app sound and visual alerts work without permissions. System notifications are optional.", enableNotification: "Enable system notifications", notificationGranted: "System notifications enabled", notificationDenied: "The browser did not allow notifications.", notificationUnsupported: "Notifications are not available in this browser.", yourData: "Your data", dataHelp: "No account or sync. Your data stays local and can be downloaded.", downloadBackup: "Download JSON backup", clearData: "Clear data", removeSubject: "Hide / remove", restoreSubject: "Add to list", subjectAdded: "Subject added.", subjectRemoved: "Subject removed from your list.", lastSubject: "Keep at least one subject in your list.", removeActiveSubject: "End this session before removing its subject.",
+      sessionComplete: "Study time is up. Nicely done.", sessionSaved: "Your session has been saved.", sessionStopped: "Session ended; your study time was saved.", noTimeSaved: "Session ended before enough time was logged.", timerAdded: "Added 5 minutes.", timerAddedPartial: "Added the remaining time up to the limit.", timerMax: "This session has reached its time limit.", storageError: "This browser could not save your data.", exportDone: "Backup downloaded.", csvDone: "Session history downloaded.", noExportData: "There are no sessions to export yet.", resetConfirm: "Clear subjects, plans, history, and settings saved on this device? This cannot be undone.", resetDone: "Data cleared. The app is back to its starting state.", colorSaved: "Accent color updated.", goalSaved: "Daily goal updated.", enterSubject: "Enter a subject name.", minutesShort: "m", hourShort: "h", sessionCount: "session", sessionCountPlural: "sessions", dateToday: "Today", dateYesterday: "Yesterday", chartMinutes: "min", startedAt: "ended", subjectPhysics: "Physics", subjectChemistry: "Chemistry", subjectBiology: "Biology", subjectScience: "Science", subjectMath: "Mathematics", subjectIslamic: "Islamic Studies", subjectArabic: "Arabic", subjectEnglish: "English", subjectStudies: "Social Studies"
+    }
+  };
+
+  function defaultState() {
+    return { language: "ar", theme: "light", palette: "sage", accent: PALETTES.sage, goalHours: 2, sessionMinutes: 25, selectedSubjectId: "physics", hiddenSubjects: [], customSubjects: [], sessions: [], plans: [], timer: { status: "idle", subjectId: "physics", durationSec: 0, remainingSec: 0, endsAt: null, startedAt: null } };
+  }
+  function safeString(v, max = 80) { return typeof v === "string" ? v.slice(0, max) : ""; }
+  function validHex(v) { return typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v); }
+  function loadState() {
+    const base = defaultState();
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (!raw || typeof raw !== "object") return base;
+      const custom = Array.isArray(raw.customSubjects) ? raw.customSubjects.filter(s => s && typeof s.id === "string").slice(0, 100).map(s => ({ id: safeString(s.id, 60), nameAr: safeString(s.nameAr, 32), nameEn: safeString(s.nameEn, 32), color: validHex(s.color) ? s.color : "#71866e" })) : [];
+      const sessions = Array.isArray(raw.sessions) ? raw.sessions.filter(s => s && Number.isFinite(Number(s.seconds)) && Number(s.seconds) > 0).slice(-5000).map(s => {
+        const startedAt = Number(s.startedAt) || Date.parse(s.startedAt) || Date.now();
+        const endedAt = Number(s.endedAt) || Date.parse(s.endedAt) || Date.now();
+        const dateKey = typeof s.dateKey === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.dateKey) ? s.dateKey : localDateKey(new Date(endedAt));
+        return { id: safeString(s.id, 80), subjectId: safeString(s.subjectId, 60), subjectName: safeString(s.subjectName, 40), subjectNameAr: safeString(s.subjectNameAr, 40), subjectNameEn: safeString(s.subjectNameEn, 40), dateKey, utcOffsetMinutes: Number.isFinite(Number(s.utcOffsetMinutes)) ? Number(s.utcOffsetMinutes) : null, seconds: Math.min(86400, Math.round(Number(s.seconds))), startedAt, endedAt, completed: Boolean(s.completed) };
+      }) : [];
+      const plans = Array.isArray(raw.plans) ? raw.plans.filter(p => p && typeof p.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.date)).slice(-300).map(p => ({ id: safeString(p.id, 80), title: safeString(p.title, 60), subjectId: safeString(p.subjectId, 60), date: p.date, minutes: Math.min(300, Math.max(1, Number(p.minutes) || 25)), completed: Boolean(p.completed), createdAt: Number(p.createdAt) || Date.now() })) : [];
+      const status = ["idle", "running", "paused"].includes(raw.timer?.status) ? raw.timer.status : "idle";
+      const timer = { status, subjectId: safeString(raw.timer?.subjectId, 60), durationSec: Math.max(0, Math.min(MAX_TIMER_SEC, Number(raw.timer?.durationSec) || 0)), remainingSec: Math.max(0, Math.min(MAX_TIMER_SEC, Number(raw.timer?.remainingSec) || 0)), endsAt: Number(raw.timer?.endsAt) || null, startedAt: Number(raw.timer?.startedAt) || null };
+      return {
+        language: raw.language === "en" ? "en" : "ar", theme: raw.theme === "dark" ? "dark" : "light",
+        palette: ["sage", "ocean", "lavender", "sunset", "custom"].includes(raw.palette) ? raw.palette : "sage",
+        accent: validHex(raw.accent) ? raw.accent : PALETTES.sage,
+        goalHours: Math.max(0.5, Math.min(16, Number(raw.goalHours) || 2)),
+        sessionMinutes: Math.max(1, Math.min(300, Math.round(Number(raw.sessionMinutes) || 25))),
+        selectedSubjectId: safeString(raw.selectedSubjectId, 60) || "physics",
+        hiddenSubjects: Array.isArray(raw.hiddenSubjects) ? raw.hiddenSubjects.filter(x => typeof x === "string").slice(0, 100) : [],
+        customSubjects: custom, sessions, plans, timer
+      };
+    } catch (_) { return base; }
+  }
+  let state = loadState();
+  let toastHandle = 0;
+  let tickHandle = 0;
+  let lastCheckpoint = 0;
+  let statsFilter = state.selectedSubjectId || "all";
+  let storageWarningShown = false;
+  const $ = id => document.getElementById(id);
+  const t = key => (I18N[state.language] && I18N[state.language][key]) || I18N.ar[key] || key;
+
+  function persist(showWarning = false) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; }
+    catch (_) {
+      if (showWarning && !storageWarningShown) { storageWarningShown = true; showToast(t("storageError")); }
+      return false;
+    }
+  }
+  function id() { return window.crypto && typeof crypto.randomUUID === "function" ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`; }
+  function esc(value) { return String(value ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])); }
+  function allSubjects() { return [...SUBJECTS, ...state.customSubjects.map(s => ({ id: s.id, ar: s.nameAr, en: s.nameEn, color: s.color, custom: true }))]; }
+  function visibleSubjects() { return allSubjects().filter(s => !state.hiddenSubjects.includes(s.id)); }
+  function subjectById(subjectId) {
+    const active = allSubjects().find(s => s.id === subjectId);
+    if (active) return active;
+    const archived = state.sessions.find(s => s.subjectId === subjectId);
+    const fallback = archived?.subjectName || "مادة أخرى";
+    return { id: subjectId, ar: archived?.subjectNameAr || fallback, en: archived?.subjectNameEn || fallback, color: "#8a907d" };
+  }
+  function subjectName(subject) { if (subject.custom) return state.language === "en" ? (subject.en || subject.ar) : (subject.ar || subject.en); const key = ({ physics: "subjectPhysics", chemistry: "subjectChemistry", biology: "subjectBiology", science: "subjectScience", math: "subjectMath", islamic: "subjectIslamic", arabic: "subjectArabic", english: "subjectEnglish", studies: "subjectStudies" })[subject.id]; return key ? t(key) : (state.language === "en" ? subject.en : subject.ar); }
+  function localDateKey(date = new Date()) { const y = date.getFullYear(); const m = String(date.getMonth() + 1).padStart(2, "0"); const d = String(date.getDate()).padStart(2, "0"); return `${y}-${m}-${d}`; }
+  function dateFromKey(key) { const [y, m, d] = key.split("-").map(Number); return new Date(y, m - 1, d, 12, 0, 0, 0); }
+  function locale() { return state.language === "en" ? "en" : "ar"; }
+  function localDigits(value) { return Number(value).toLocaleString(locale()); }
+  function prettyDate(date, options = { weekday: "long", year: "numeric", month: "long", day: "numeric" }) { return new Intl.DateTimeFormat(locale(), options).format(date); }
+  function formatTime(seconds) {
+    const s = Math.max(0, Math.floor(seconds));
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    return h > 0 ? `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}` : `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+  }
+  function formatStudyTime(seconds) {
+    const mins = Math.floor(Math.max(0, seconds) / 60);
+    const hours = Math.floor(mins / 60), rem = mins % 60;
+    if (!mins) return `0 ${t("minutesShort")}`;
+    if (!hours) return `${localDigits(mins)} ${t("minutesShort")}`;
+    return rem ? `${localDigits(hours)} ${t("hourShort")} ${localDigits(rem)} ${t("minutesShort")}` : `${localDigits(hours)} ${t("hourShort")}`;
+  }
+  function pluralSessions(n) { return `${localDigits(n)} ${state.language === "en" ? (n === 1 ? t("sessionCount") : t("sessionCountPlural")) : (n === 1 ? t("sessionCount") : t("sessionCountPlural"))}`; }
+  function addDays(date, days) { const d = new Date(date); d.setDate(d.getDate() + days); return d; }
+  function dayDiff(dateKey) { const today = dateFromKey(localDateKey()); return Math.round((dateFromKey(dateKey) - today) / 86400000); }
+  function subjectColor(idValue) { return subjectById(idValue).color || "#71866e"; }
+
+  function translateStatic() {
+    document.documentElement.lang = state.language;
+    document.documentElement.dir = state.language === "ar" ? "rtl" : "ltr";
+    document.title = state.language === "ar" ? "رفيق المذاكرة" : "Rafiq Study";
+    document.querySelectorAll("[data-i18n]").forEach(el => { const key = el.dataset.i18n; if (t(key)) el.textContent = t(key); });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+    $("languageButton").textContent = state.language === "ar" ? "EN" : "عربي";
+    $("languageButton").setAttribute("aria-label", state.language === "ar" ? "Switch to English" : "التبديل إلى العربية");
+    $("themeButton").setAttribute("aria-label", state.language === "ar" ? "تغيير المظهر" : "Toggle appearance");
+    $("settingsButton").setAttribute("aria-label", state.language === "ar" ? "الإعدادات" : "Settings");
+    $("editGoalButton").setAttribute("aria-label", t("editGoal"));
+    $("openSubjectDialog").setAttribute("aria-label", t("addSubject"));
+    $("themeButton").title = t("darkMode");
+    $("settingsButton").title = t("settingsTitle");
+  }
+  function applyTheme() {
+    document.body.dataset.theme = state.theme;
+    const accent = validHex(state.accent) ? state.accent : PALETTES.sage;
+    document.documentElement.style.setProperty("--accent", accent);
+    document.documentElement.style.setProperty("--accent-soft", hexToRgba(accent, state.theme === "dark" ? 0.2 : 0.13));
+    document.documentElement.style.setProperty("--accent-ink", contrastColor(accent));
+    $("accentColorInput").value = accent;
+    $("darkModeInput").checked = state.theme === "dark";
+    $("paletteSelect").value = state.palette;
+    $("themeIcon").textContent = state.theme === "dark" ? "☼" : "◐";
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.content = state.theme === "dark" ? "#18231e" : "#f6f4ec";
+  }
+  function hexToRgba(hex, alpha) { const value = parseInt(hex.slice(1), 16); return `rgba(${(value >> 16) & 255},${(value >> 8) & 255},${value & 255},${alpha})`; }
+  function contrastColor(hex) { const v = parseInt(hex.slice(1), 16); const [r, g, b] = [(v >> 16) & 255, (v >> 8) & 255, v & 255].map(c => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.42 ? "#17231b" : "#ffffff"; }
+
+  function renderSubjectControls() {
+    const subjects = visibleSubjects();
+    if (!subjects.length) { state.hiddenSubjects = []; }
+    if (!subjects.some(s => s.id === state.selectedSubjectId)) state.selectedSubjectId = (subjects[0] || SUBJECTS[0]).id;
+    const current = state.selectedSubjectId;
+    const makeOptions = (selected, includeAll = false) => {
+      const prefix = includeAll ? `<option value="all">${esc(t("allSubjects"))}</option>` : "";
+      return prefix + subjects.map(s => `<option value="${esc(s.id)}"${s.id === selected ? " selected" : ""}>${esc(subjectName(s))}</option>`).join("");
+    };
+    $("subjectSelect").innerHTML = makeOptions(current);
+    $("planSubjectSelect").innerHTML = makeOptions(current);
+    const filterValues = includeHiddenSubjectIds();
+    const selectedFilter = statsFilter;
+    $("statsSubjectFilter").innerHTML = `<option value="all">${esc(t("allSubjects"))}</option>` + subjects.map(s => `<option value="${esc(s.id)}">${esc(subjectName(s))}</option>`).join("") + filterValues.map(s => `<option value="${esc(s.id)}">${esc(subjectName(s))}</option>`).join("");
+    if (!["all", ...allSubjects().map(s => s.id)].includes(selectedFilter)) statsFilter = "all";
+    $("statsSubjectFilter").value = statsFilter;
+    $("timerSubjectLabel").textContent = esc(subjectName(subjectById(state.timer.status === "idle" ? current : state.timer.subjectId)));
+    $("subjectList").innerHTML = subjects.map(s => `<span class="subject-tag" style="--subject-color:${esc(s.color)}"><i></i>${esc(subjectName(s))}</span>`).join("");
+    renderSubjectManager();
+  }
+  function includeHiddenSubjectIds() { const present = new Set(visibleSubjects().map(s => s.id)); const ids = [...new Set(state.sessions.map(s => s.subjectId))].filter(x => x && !present.has(x)); return ids.map(subjectId => subjectById(subjectId)); }
+  function renderSubjectManager() {
+    const list = allSubjects();
+    $("subjectManager").innerHTML = list.map(s => {
+      const hidden = state.hiddenSubjects.includes(s.id);
+      const action = s.custom ? t("removeSubject") : (hidden ? t("restoreSubject") : t("removeSubject"));
+      const glyph = hidden ? "+" : "×";
+      return `<span class="managed-subject" style="--subject-color:${esc(s.color)}"><i style="background:${esc(s.color)};width:6px;height:6px;border-radius:50%"></i>${esc(subjectName(s))}<button type="button" data-subject-toggle="${esc(s.id)}" aria-label="${esc(action)}">${glyph}</button></span>`;
+    }).join("");
+  }
+
+  function sessionsForFilter() { return state.sessions.filter(s => statsFilter === "all" || s.subjectId === statsFilter); }
+  function sumSeconds(list) { return list.reduce((sum, s) => sum + (Number(s.seconds) || 0), 0); }
+  function sessionDateKey(session) { return session.dateKey || localDateKey(new Date(session.endedAt)); }
+  function studyDays() { return new Set(state.sessions.filter(s => s.seconds > 0).map(sessionDateKey)); }
+  function calculateStreaks() {
+    const days = studyDays();
+    if (!days.size) return { current: 0, best: 0 };
+    const today = localDateKey();
+    let cursor = days.has(today) ? dateFromKey(today) : addDays(dateFromKey(today), -1);
+    let current = 0;
+    while (days.has(localDateKey(cursor))) { current++; cursor = addDays(cursor, -1); }
+    const sorted = [...days].sort();
+    let best = 1, run = 1;
+    for (let i = 1; i < sorted.length; i++) {
+      const prev = dateFromKey(sorted[i - 1]);
+      const diff = Math.round((dateFromKey(sorted[i]) - prev) / 86400000);
+      run = diff === 1 ? run + 1 : 1;
+      best = Math.max(best, run);
+    }
+    return { current, best };
+  }
+  function renderStats() {
+    const list = sessionsForFilter();
+    const today = localDateKey();
+    const thisWeekKeys = Array.from({ length: 7 }, (_, i) => localDateKey(addDays(new Date(), i - 6)));
+    const todayList = list.filter(s => sessionDateKey(s) === today);
+    const weekList = list.filter(s => thisWeekKeys.includes(sessionDateKey(s)));
+    const totalSeconds = sumSeconds(list), todaySeconds = sumSeconds(todayList), weekSeconds = sumSeconds(weekList);
+    $("todayMetric").textContent = formatStudyTime(todaySeconds);
+    $("weekMetric").textContent = formatStudyTime(weekSeconds);
+    $("totalMetric").textContent = formatStudyTime(totalSeconds);
+    $("todaySessionNote").textContent = pluralSessions(todayList.length);
+    $("totalSessionNote").textContent = `${pluralSessions(list.length)} ${state.language === "ar" ? "محفوظة" : "saved"}`;
+    const goalSeconds = state.goalHours * 3600;
+    const percent = goalSeconds ? Math.min(100, Math.round(todaySeconds / goalSeconds * 100)) : 0;
+    $("goalHeadline").textContent = `${formatStudyTime(todaySeconds)} / ${localDigits(state.goalHours)} ${t("hourShort")}`;
+    $("goalBar").style.width = `${percent}%`;
+    $("goalProgressText").textContent = `${localDigits(percent)}%`;
+    const streak = calculateStreaks();
+    $("headerStreak").textContent = localDigits(streak.current);
+    $("currentStreak").textContent = localDigits(streak.current);
+    $("bestStreak").textContent = localDigits(streak.best);
+    renderWeekChart(thisWeekKeys, list);
+    renderSubjectStats(list);
+  }
+  function renderWeekChart(keys, sessions) {
+    const data = keys.map(key => ({ key, seconds: sumSeconds(sessions.filter(s => sessionDateKey(s) === key)) }));
+    const max = Math.max(1, ...data.map(d => d.seconds));
+    const today = localDateKey();
+    $("weeklyChart").innerHTML = data.map(d => {
+      const height = d.seconds > 0 ? Math.max(6, Math.round(d.seconds / max * 100)) : 3;
+      const dayName = prettyDate(dateFromKey(d.key), { weekday: "short" });
+      return `<div class="chart-column" title="${esc(dayName)} · ${esc(formatStudyTime(d.seconds))}"><span class="chart-value">${d.seconds ? esc(formatStudyTime(d.seconds)) : ""}</span><div class="chart-bar-wrap"><span class="chart-bar${d.key === today ? " today" : ""}" style="height:${height}%"></span></div><span class="chart-day">${esc(dayName)}</span></div>`;
+    }).join("");
+  }
+  function renderSubjectStats(sessions) {
+    const totals = new Map();
+    sessions.forEach(s => totals.set(s.subjectId, (totals.get(s.subjectId) || 0) + s.seconds));
+    const rows = [...totals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+    if (!rows.length) { $("subjectStats").innerHTML = `<p class="empty-inline">${esc(t("noStats"))}</p>`; return; }
+    const max = Math.max(1, ...rows.map(x => x[1]));
+    $("subjectStats").innerHTML = rows.map(([subjectId, seconds]) => {
+      const subject = subjectById(subjectId), width = Math.max(4, Math.round(seconds / max * 100));
+      return `<div class="subject-stat-row"><span class="subject-stat-name">${esc(subjectName(subject))}</span><span class="subject-stat-track"><span style="width:${width}%;--subject-color:${esc(subject.color)}"></span></span><span class="subject-stat-time">${esc(formatStudyTime(seconds))}</span></div>`;
+    }).join("");
+  }
+  function renderHistory() {
+    const sessions = [...state.sessions].sort((a, b) => b.endedAt - a.endedAt).slice(0, 5);
+    if (!sessions.length) { $("sessionList").innerHTML = `<p class="empty-inline">${esc(t("noSessions"))}</p>`; return; }
+    $("sessionList").innerHTML = sessions.map(s => {
+      const subject = subjectById(s.subjectId);
+      const end = new Date(s.endedAt);
+      const recordedDate = dateFromKey(sessionDateKey(s));
+      return `<div class="session-row"><span class="session-color" style="background:${esc(subject.color)}"></span><div class="session-info"><strong>${esc(subjectName(subject))}${s.completed ? "" : ` · ${esc(t("partial"))}`}</strong><small>${esc(prettyDate(recordedDate, { month: "short", day: "numeric" }))} · ${esc(new Intl.DateTimeFormat(locale(), { hour: "numeric", minute: "2-digit" }).format(end))}</small></div><span class="session-time">${esc(formatStudyTime(s.seconds))}</span></div>`;
+    }).join("");
+  }
+  function relativePlanDate(dateKey) {
+    const diff = dayDiff(dateKey);
+    if (diff < 0) return t("overdue");
+    if (diff === 0) return t("today");
+    if (diff === 1) return t("tomorrow");
+    return t("inDays").replace("{n}", localDigits(diff));
+  }
+  function renderPlans() {
+    const plans = state.plans.filter(p => !p.completed).sort((a, b) => a.date.localeCompare(b.date) || a.createdAt - b.createdAt).slice(0, 6);
+    if (!plans.length) { $("plansList").innerHTML = `<div class="plans-empty"><span class="plans-empty-icon" aria-hidden="true">◷</span><p>${esc(t("noPlans"))}</p></div>`; return; }
+    $("plansList").innerHTML = plans.map(p => {
+      const subject = subjectById(p.subjectId);
+      const date = dateFromKey(p.date);
+      const dayNumber = new Intl.DateTimeFormat(locale(), { day: "numeric" }).format(date);
+      const month = new Intl.DateTimeFormat(locale(), { month: "short" }).format(date);
+      const weekday = new Intl.DateTimeFormat(locale(), { weekday: "short" }).format(date);
+      const accessibleDate = prettyDate(date, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+      const diff = dayDiff(p.date);
+      const duration = t("plannedDuration").replace("{n}", localDigits(p.minutes));
+      const relative = relativePlanDate(p.date);
+      return `<article class="plan-card${diff < 0 ? " plan-overdue" : ""}" style="--subject-color:${esc(subject.color)}"><time class="plan-date-block" datetime="${esc(p.date)}" aria-label="${esc(accessibleDate)}"><span>${esc(weekday)}</span><strong>${esc(dayNumber)}</strong><span>${esc(month)}</span></time><div class="plan-copy"><span class="plan-subject"><i aria-hidden="true"></i>${esc(subjectName(subject))}</span><strong title="${esc(p.title)}">${esc(p.title)}</strong><small><span class="plan-duration">◷ ${esc(duration)}</span><span class="plan-relative">${esc(relative)}</span></small></div><div class="plan-actions"><button class="tiny-action" type="button" data-plan-start="${esc(p.id)}" title="${esc(t("startPlan"))}" aria-label="${esc(t("startPlan"))}">▶</button><button class="tiny-action" type="button" data-plan-done="${esc(p.id)}" title="${esc(t("markDone"))}" aria-label="${esc(t("markDone"))}">✓</button><button class="tiny-action" type="button" data-plan-delete="${esc(p.id)}" title="${esc(t("deletePlan"))}" aria-label="${esc(t("deletePlan"))}">×</button></div></article>`;
+    }).join("");
+  }
+  function renderTimer() {
+    const timer = state.timer;
+    let remaining = timer.remainingSec;
+    if (timer.status === "running" && timer.endsAt) remaining = Math.max(0, Math.ceil((timer.endsAt - Date.now()) / 1000));
+    if (timer.status === "idle") remaining = state.sessionMinutes * 60;
+    $("timerDisplay").textContent = formatTime(remaining);
+    const fraction = timer.status === "idle" ? 0 : timer.durationSec > 0 ? Math.max(0, Math.min(1, remaining / timer.durationSec)) : 0;
+    $("progressCircle").style.strokeDasharray = String(CIRCUMFERENCE);
+    $("progressCircle").style.strokeDashoffset = String(CIRCUMFERENCE * (1 - fraction));
+    $("timerStatus").textContent = timer.status === "running" ? t("running") : timer.status === "paused" ? t("paused") : t("ready");
+    $("startButton").hidden = timer.status !== "idle";
+    $("pauseButton").hidden = timer.status !== "running";
+    $("resumeButton").hidden = timer.status !== "paused";
+    $("stopButton").hidden = timer.status === "idle";
+    $("addTimeButton").hidden = timer.status === "idle";
+    $("addTimeButton").disabled = timer.status !== "idle" && timer.durationSec >= MAX_TIMER_SEC;
+    $("subjectSelect").disabled = timer.status !== "idle";
+    $("durationInput").disabled = timer.status !== "idle";
+    document.querySelectorAll(".duration-chip").forEach(button => { button.disabled = timer.status !== "idle"; button.classList.toggle("active", Number(button.dataset.minutes) === state.sessionMinutes); });
+    $("timerSubjectLabel").textContent = subjectName(subjectById(timer.status === "idle" ? state.selectedSubjectId : timer.subjectId));
+    if (timer.status === "running") document.title = `${formatTime(remaining)} · ${state.language === "ar" ? "رفيق المذاكرة" : "Rafiq Study"}`;
+    else document.title = state.language === "ar" ? "رفيق المذاكرة" : "Rafiq Study";
+  }
+  function renderDate() { $("todayDate").textContent = prettyDate(new Date(), { weekday: "long", month: "long", day: "numeric" }); }
+  function renderAll() {
+    translateStatic(); applyTheme(); renderDate(); renderSubjectControls();
+    $("durationInput").value = String(state.sessionMinutes);
+    $("goalHoursInput").value = String(state.goalHours);
+    renderTimer(); renderStats(); renderHistory(); renderPlans();
+  }
+
+  function showToast(message) {
+    const toast = $("toast"); toast.textContent = message; toast.classList.add("show");
+    clearTimeout(toastHandle); toastHandle = setTimeout(() => toast.classList.remove("show"), 2800);
+  }
+  function announce(message) { $("screenReaderAnnouncement").textContent = ""; window.setTimeout(() => { $("screenReaderAnnouncement").textContent = message; }, 40); }
+  function saveSession(seconds, completed, startedAt, subjectId) {
+    if (!Number.isFinite(seconds) || seconds <= 0) return false;
+    const subject = subjectById(subjectId);
+    const endedAt = Date.now();
+    state.sessions.push({ id: id(), subjectId, subjectName: subjectName(subject), subjectNameAr: subject.ar || subjectName(subject), subjectNameEn: subject.en || subjectName(subject), dateKey: localDateKey(new Date(endedAt)), utcOffsetMinutes: new Date(endedAt).getTimezoneOffset(), seconds: Math.round(seconds), startedAt: startedAt || endedAt - seconds * 1000, endedAt, completed: Boolean(completed) });
+    if (state.sessions.length > 5000) state.sessions = state.sessions.slice(-5000);
+    return true;
+  }
+  function playAlarm() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        const context = new AudioCtx();
+        [0, 0.24, 0.48].forEach((delay, index) => {
+          const oscillator = context.createOscillator(), gain = context.createGain();
+          oscillator.type = "sine"; oscillator.frequency.value = index === 1 ? 880 : 660;
+          gain.gain.setValueAtTime(0.0001, context.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.18, context.currentTime + delay + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + delay + 0.18);
+          oscillator.connect(gain); gain.connect(context.destination);
+          oscillator.start(context.currentTime + delay); oscillator.stop(context.currentTime + delay + 0.2);
+        });
+        window.setTimeout(() => context.close().catch(() => {}), 1300);
+      }
+    } catch (_) { /* Browser audio can be unavailable; the visual alert still works. */ }
+    if ("Notification" in window && Notification.permission === "granted") {
+      try { new Notification(t("sessionComplete"), { body: t("sessionSaved"), tag: "rafiq-study-session" }); } catch (_) { /* notification may be blocked in embedded previews */ }
+    }
+  }
+  function finishTimer(isAlarm = true) {
+    const timer = state.timer;
+    if (timer.status === "idle") return;
+    const actual = timer.status === "running" ? Math.max(0, Math.ceil((timer.endsAt - Date.now()) / 1000)) : timer.remainingSec;
+    const elapsed = Math.max(0, timer.durationSec - actual);
+    const subjectId = timer.subjectId, startedAt = timer.startedAt;
+    const saved = elapsed >= 30 ? saveSession(elapsed, isAlarm, startedAt, subjectId) : false;
+    state.timer = { status: "idle", subjectId: state.selectedSubjectId, durationSec: 0, remainingSec: 0, endsAt: null, startedAt: null };
+    persist(true); renderAll();
+    if (isAlarm) { playAlarm(); showToast(t("sessionComplete")); announce(t("sessionComplete")); }
+    else showToast(saved ? t("sessionStopped") : t("noTimeSaved"));
+  }
+  function beginSession() {
+    if (state.timer.status !== "idle") return;
+    const mins = Math.max(1, Math.min(300, Math.round(Number($("durationInput").value) || state.sessionMinutes)));
+    state.sessionMinutes = mins;
+    const now = Date.now(), durationSec = mins * 60;
+    state.timer = { status: "running", subjectId: state.selectedSubjectId, durationSec, remainingSec: durationSec, endsAt: now + durationSec * 1000, startedAt: now };
+    persist(true); renderAll(); lastCheckpoint = now;
+    if (tickHandle) clearInterval(tickHandle); tickHandle = setInterval(tick, 250);
+  }
+  function pauseSession() {
+    if (state.timer.status !== "running") return;
+    const remaining = Math.max(0, Math.ceil((state.timer.endsAt - Date.now()) / 1000));
+    if (!remaining) { finishTimer(true); return; }
+    state.timer.remainingSec = remaining; state.timer.endsAt = null; state.timer.status = "paused";
+    persist(true); renderTimer();
+  }
+  function resumeSession() {
+    if (state.timer.status !== "paused") return;
+    if (state.timer.remainingSec <= 0) { finishTimer(true); return; }
+    state.timer.endsAt = Date.now() + state.timer.remainingSec * 1000; state.timer.status = "running";
+    persist(true); renderTimer(); if (tickHandle) clearInterval(tickHandle); tickHandle = setInterval(tick, 250);
+  }
+  function addTime() {
+    if (state.timer.status === "idle") return;
+    const added = Math.min(300, MAX_TIMER_SEC - state.timer.durationSec);
+    if (added <= 0) { showToast(t("timerMax")); renderTimer(); return; }
+    state.timer.durationSec += added;
+    if (state.timer.status === "running") state.timer.endsAt += added * 1000;
+    else state.timer.remainingSec += added;
+    persist(true); renderTimer(); showToast(added === 300 ? t("timerAdded") : t("timerAddedPartial"));
+  }
+  function tick() {
+    if (state.timer.status !== "running") return;
+    if (Date.now() >= state.timer.endsAt) { finishTimer(true); return; }
+    renderTimer();
+    if (Date.now() - lastCheckpoint > 15000) { persist(); lastCheckpoint = Date.now(); }
+  }
+
+  function setAccent(color, palette = "custom") {
+    if (!validHex(color)) return;
+    state.accent = color.toLowerCase(); state.palette = palette; applyTheme(); persist();
+  }
+  function download(filename, content, mime) {
+    const blob = new Blob([content], { type: mime }); const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a"); anchor.href = url; anchor.download = filename; anchor.rel = "noopener"; document.body.appendChild(anchor); anchor.click(); anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function exportJson() {
+    const payload = { app: "Rafiq Study", version: 1, exportedAt: new Date().toISOString(), data: state };
+    download(`rafiq-backup-${localDateKey()}.json`, JSON.stringify(payload, null, 2), "application/json;charset=utf-8"); showToast(t("exportDone"));
+  }
+  function exportCsv() {
+    if (!state.sessions.length) { showToast(t("noExportData")); return; }
+    const rows = [["Subject", "Seconds", "Minutes", "Local date", "Started at", "Ended at", "Completed"]];
+    [...state.sessions].sort((a, b) => a.endedAt - b.endedAt).forEach(s => rows.push([subjectName(subjectById(s.subjectId)), s.seconds, (s.seconds / 60).toFixed(1), sessionDateKey(s), new Date(s.startedAt).toISOString(), new Date(s.endedAt).toISOString(), s.completed ? "yes" : "no"]));
+    const csv = "\uFEFF" + rows.map(row => row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+    download(`rafiq-sessions-${localDateKey()}.csv`, csv, "text/csv;charset=utf-8"); showToast(t("csvDone"));
+  }
+  function addSubject(name) {
+    const cleaned = name.trim().slice(0, 32);
+    if (!cleaned) { showToast(t("enterSubject")); return; }
+    const duplicate = allSubjects().some(s => s.ar.toLocaleLowerCase() === cleaned.toLocaleLowerCase() || s.en.toLocaleLowerCase() === cleaned.toLocaleLowerCase());
+    if (duplicate) { showToast(state.language === "ar" ? "هذه المادة موجودة بالفعل." : "That subject is already on your list."); return; }
+    const custom = { id: `custom-${id()}`, nameAr: cleaned, nameEn: cleaned, color: ["#778c68", "#5f8790", "#ad7b65", "#8976a0", "#bc9855"][state.customSubjects.length % 5] };
+    state.customSubjects.push(custom); state.selectedSubjectId = custom.id; statsFilter = custom.id;
+    persist(true); renderAll(); $("subjectNameInput").value = ""; showToast(t("subjectAdded"));
+  }
+  function toggleSubject(subjectId) {
+    const subject = subjectById(subjectId);
+    const isHidden = state.hiddenSubjects.includes(subjectId);
+    if (isHidden) state.hiddenSubjects = state.hiddenSubjects.filter(x => x !== subjectId);
+    else {
+      if (visibleSubjects().length <= 1) { showToast(t("lastSubject")); return; }
+      if (state.timer.status !== "idle" && state.timer.subjectId === subjectId) { showToast(t("removeActiveSubject")); return; }
+      if (subject.custom) state.customSubjects = state.customSubjects.filter(s => s.id !== subjectId);
+      else state.hiddenSubjects.push(subjectId);
+      if (state.selectedSubjectId === subjectId) state.selectedSubjectId = visibleSubjects().find(s => s.id !== subjectId)?.id || SUBJECTS[0].id;
+      state.plans = state.plans.filter(p => p.subjectId !== subjectId || p.completed);
+    }
+    persist(true); renderAll(); showToast(isHidden ? t("subjectAdded") : t("subjectRemoved"));
+  }
+  function addPlan(formData) {
+    const title = String(formData.get("title") || "").trim().slice(0, 60);
+    const subjectId = String(formData.get("subject") || state.selectedSubjectId);
+    const date = String(formData.get("date") || "");
+    const minutes = Math.max(1, Math.min(300, Number(formData.get("minutes")) || 25));
+    if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !visibleSubjects().some(s => s.id === subjectId)) { showToast(t("invalidPlanDate")); return; }
+    const [y, m, d] = date.split("-").map(Number); const check = new Date(y, m - 1, d);
+    if (check.getFullYear() !== y || check.getMonth() !== m - 1 || check.getDate() !== d) { showToast(t("invalidPlanDate")); return; }
+    state.plans.push({ id: id(), title, subjectId, date, minutes, completed: false, createdAt: Date.now() });
+    persist(true); renderPlans(); $("planForm").reset(); $("planDateInput").min = localDateKey(); $("planSubjectSelect").value = state.selectedSubjectId; $("planDurationInput").value = "25";
+    $("planForm").hidden = true; $("togglePlanForm").setAttribute("aria-expanded", "false"); showToast(t("planSaved"));
+  }
+  function startPlannedSession(planId) {
+    const plan = state.plans.find(p => p.id === planId && !p.completed); if (!plan) return;
+    if (state.timer.status !== "idle") { showToast(state.language === "ar" ? "أنه الجلسة الحالية أو أوقفها أولًا." : "Finish or stop the current session first."); return; }
+    if (!visibleSubjects().some(s => s.id === plan.subjectId)) { showToast(t("removeActiveSubject")); return; }
+    state.selectedSubjectId = plan.subjectId; state.sessionMinutes = plan.minutes; statsFilter = plan.subjectId; renderAll(); beginSession(); showToast(t("planStarted")); $("timer-section").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function setPlanDone(planId) { const plan = state.plans.find(p => p.id === planId); if (!plan) return; plan.completed = !plan.completed; persist(); renderPlans(); showToast(t("planDone")); }
+
+  $("languageButton").addEventListener("click", () => { state.language = state.language === "ar" ? "en" : "ar"; persist(); renderAll(); });
+  $("themeButton").addEventListener("click", () => { state.theme = state.theme === "light" ? "dark" : "light"; applyTheme(); persist(); });
+  $("settingsButton").addEventListener("click", () => $("settingsDialog").showModal());
+  $("subjectSelect").addEventListener("change", event => { state.selectedSubjectId = event.target.value; statsFilter = state.selectedSubjectId; persist(); renderTimer(); renderSubjectControls(); renderStats(); });
+  $("statsSubjectFilter").addEventListener("change", event => { statsFilter = event.target.value; renderStats(); });
+  $("durationInput").addEventListener("change", event => { const n = Math.max(1, Math.min(300, Math.round(Number(event.target.value) || 25))); state.sessionMinutes = n; event.target.value = String(n); persist(); renderTimer(); });
+  $("durationInput").addEventListener("input", event => { const n = Number(event.target.value); if (n >= 1 && n <= 300) { state.sessionMinutes = Math.round(n); document.querySelectorAll(".duration-chip").forEach(b => b.classList.toggle("active", Number(b.dataset.minutes) === state.sessionMinutes)); renderTimer(); } });
+  document.querySelectorAll(".duration-chip").forEach(button => button.addEventListener("click", () => { if (state.timer.status !== "idle") return; state.sessionMinutes = Number(button.dataset.minutes); $("durationInput").value = String(state.sessionMinutes); persist(); renderTimer(); }));
+  $("startButton").addEventListener("click", beginSession);
+  $("pauseButton").addEventListener("click", pauseSession);
+  $("resumeButton").addEventListener("click", resumeSession);
+  $("stopButton").addEventListener("click", () => finishTimer(false));
+  $("addTimeButton").addEventListener("click", addTime);
+  $("editGoalButton").addEventListener("click", () => { $("settingsDialog").showModal(); $("goalHoursInput").focus(); });
+  $("togglePlanForm").addEventListener("click", () => { const form = $("planForm"); form.hidden = !form.hidden; $("togglePlanForm").setAttribute("aria-expanded", String(!form.hidden)); if (!form.hidden) { $("planDateInput").min = localDateKey(); $("planDateInput").value = localDateKey(); $("planSubjectSelect").value = state.selectedSubjectId; $("planTitleInput").focus(); } });
+  $("cancelPlanButton").addEventListener("click", () => { $("planForm").hidden = true; $("togglePlanForm").setAttribute("aria-expanded", "false"); });
+  $("planForm").addEventListener("submit", event => { event.preventDefault(); addPlan(new FormData(event.currentTarget)); });
+  $("plansList").addEventListener("click", event => {
+    const start = event.target.closest("[data-plan-start]"), done = event.target.closest("[data-plan-done]"), del = event.target.closest("[data-plan-delete]");
+    if (start) startPlannedSession(start.dataset.planStart);
+    if (done) setPlanDone(done.dataset.planDone);
+    if (del) { state.plans = state.plans.filter(p => p.id !== del.dataset.planDelete); persist(); renderPlans(); showToast(t("planDeleted")); }
+  });
+  $("openSubjectDialog").addEventListener("click", () => { renderSubjectManager(); $("subjectDialog").showModal(); $("subjectNameInput").focus(); });
+  $("subjectForm").addEventListener("submit", event => { event.preventDefault(); addSubject($("subjectNameInput").value); });
+  $("cancelSubjectButton").addEventListener("click", () => { $("subjectNameInput").value = ""; });
+  $("subjectManager").addEventListener("click", event => { const button = event.target.closest("[data-subject-toggle]"); if (button) toggleSubject(button.dataset.subjectToggle); });
+  $("paletteSelect").addEventListener("change", event => { const palette = event.target.value; if (PALETTES[palette]) setAccent(PALETTES[palette], palette); else state.palette = "custom"; persist(); });
+  $("accentColorInput").addEventListener("input", event => setAccent(event.target.value, "custom"));
+  $("darkModeInput").addEventListener("change", event => { state.theme = event.target.checked ? "dark" : "light"; applyTheme(); persist(); });
+  $("goalHoursInput").addEventListener("change", event => { const n = Number(event.target.value); if (n >= 0.5 && n <= 16) { state.goalHours = Math.round(n * 2) / 2; persist(); renderStats(); showToast(t("goalSaved")); } else event.target.value = String(state.goalHours); });
+  $("notificationButton").addEventListener("click", async () => {
+    if (!("Notification" in window)) { showToast(t("notificationUnsupported")); return; }
+    if (Notification.permission === "granted") { showToast(t("notificationGranted")); return; }
+    if (Notification.permission === "denied") { showToast(t("notificationDenied")); return; }
+    try { const permission = await Notification.requestPermission(); showToast(permission === "granted" ? t("notificationGranted") : t("notificationDenied")); }
+    catch (_) { showToast(t("notificationUnsupported")); }
+  });
+  $("exportJsonButton").addEventListener("click", exportJson);
+  $("settingsExportButton").addEventListener("click", exportJson);
+  $("exportCsvButton").addEventListener("click", exportCsv);
+  $("resetDataButton").addEventListener("click", () => {
+    if (!window.confirm(t("resetConfirm"))) return;
+    try { localStorage.removeItem(STORAGE_KEY); } catch (_) { /* ignore */ }
+    if (tickHandle) clearInterval(tickHandle);
+    state = defaultState(); statsFilter = "all"; renderAll(); $("settingsDialog").close(); persist(); showToast(t("resetDone"));
+  });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") tick(); else persist(); });
+  window.addEventListener("pagehide", () => persist());
+  document.querySelectorAll(".top-nav a").forEach(link => link.addEventListener("click", event => { const target = document.querySelector(link.getAttribute("href")); if (target) { event.preventDefault(); target.scrollIntoView({ behavior: "smooth", block: "start" }); } }));
+
+  renderAll();
+  $("planDateInput").min = localDateKey();
+  if (state.timer.status === "running") {
+    if (Date.now() >= state.timer.endsAt) finishTimer(true);
+    else { tickHandle = setInterval(tick, 250); tick(); }
+  }
+  persist();
+})();
+
+</script>
+</body>
+</html>
